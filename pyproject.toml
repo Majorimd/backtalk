@@ -19,6 +19,11 @@ dependencies = [
     "setuptools<81",
     "sounddevice>=0.5.0",
     "soundfile>=0.12.0",
+    # Pinned exact: kokoro pulls torch in unversioned, and a future bump
+    # could drop torch.jit.script before curated_transformers (a spaCy
+    # dep in the phonemizer chain) stops using it on import. 2.14.1 is
+    # the version voice is verified working on. (2026-12-18)
+    "torch==2.14.1",
     # Windows has no compiler by default and upstream webrtcvad ships an
     # sdist ONLY -- no wheels for any platform -- so uv tries to build it
     # and dies demanding Visual C++ Build Tools. webrtcvad-wheels is the
